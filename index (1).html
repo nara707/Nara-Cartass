@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3466}
+body{margin:0;padding:24px 16px 48px;min-height:100vh;box-sizing:border-box;font-family:Fredoka,"Comic Sans MS",sans-serif;text-align:center;color:var(--ink);
+background:radial-gradient(#fff8 12%,transparent 13%) 0 0/48px 48px,linear-gradient(160deg,#ffd6e8,#e3d4ff 50%,#c9f2ff)}
+h1{display:inline-block;margin:0;padding:10px 28px;font-size:2.2rem;background:#fff3a8;border:4px solid var(--ink);border-radius:999px;box-shadow:0 7px 0 var(--ink);transform:rotate(-2deg)}
+p{font-size:1.2rem;margin:24px 0}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:22px 16px;justify-content:center}
+@media(min-width:700px){#cards{grid-template-columns:repeat(4,200px)}}
+.card{aspect-ratio:63/88;perspective:800px;padding:6px;background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:0 7px 0 var(--ink);cursor:pointer;transition:transform .2s}
+.card:nth-child(4n+1){background:#ffb3cf;rotate:-3deg}
+.card:nth-child(4n+2){background:#b8f0d0;rotate:2deg}
+.card:nth-child(4n+3){background:#ffd9a8;rotate:-1deg}
+.card:nth-child(4n){background:#b9dcff;rotate:3deg}
+.card:hover{transform:translateY(-8px) scale(1.04)}
+.in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.on .in{transform:rotateY(180deg)}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;backface-visibility:hidden}
+img.front{transform:rotateY(180deg)}
+[hidden]{display:none!important}
+#one .card{display:block;width:min(300px,80vw);margin:0 auto 24px;rotate:none;background:#ffb3cf}
+#one img{position:static;transform:none;height:auto;aspect-ratio:63/88}
+h2{font-size:1.8rem;margin:0 0 20px}
+.btn{display:inline-block;margin:8px;padding:12px 24px;font:700 1.1rem Fredoka,sans-serif;color:var(--ink);text-decoration:none;background:#b8f0d0;border:4px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink)}
+#one .card{position:relative}
+.shine{position:absolute;inset:6px;border-radius:10px;overflow:hidden;pointer-events:none}
+.shine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(90deg,transparent,#fff3 30%,#fffd 50%,#fff3 70%,transparent);transform:translateX(-180%) skewX(-20deg);animation:glint 3s ease-in-out infinite}
+@keyframes glint{0%{transform:translateX(-180%) skewX(-20deg)}45%,100%{transform:translateX(360%) skewX(-20deg)}}
+.card{position:relative}
+.shine::after{animation:none;opacity:0}
+.card:hover .shine::after{opacity:1;animation:glint 1.4s ease-in-out infinite}
+#one .in{aspect-ratio:63/88;height:auto}
+#one img{position:absolute;height:100%;aspect-ratio:auto}
+#one img.front{transform:rotateY(180deg)}
+#one .in.turn{animation:turn .9s ease-in-out .2s both}
+@keyframes turn{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@media(hover:none){.shine::after{opacity:1;animation:glint 3s ease-in-out infinite}}
+#one .card{cursor:pointer}
+#one .in.turn{animation:none;transform:rotateY(180deg)}
+#one .in{transition:transform .8s ease-in-out}
+</style>
+</head>
+<body>
+<h1>★ My Little Cards ★</h1>
+<main id="all"><p>Tap a card to open it<br><small>by Narazzyy</small></p><div id="cards"></div></main><main id="one" hidden>
+<p><a class="btn" href="#">← All cards</a></p>
+<div class="card"><span class="in" id="flip"><img src="back.png" alt="Card back"><img class="front" id="pic" alt=""></span><span class="shine"></span></div>
+<h2 id="name"></h2>
+<a class="btn" id="get" download>Download</a>
+</main>
+<script>
+// Change each title here. Image files are card1.png to card8.png, in the same order
+const titles = ["Vivs","Memish","Ana Pau","Ernnn","Grace Chan","Danss","Raik","Andrish"];
+const $ = id => document.getElementById(id);
+titles.forEach((t, i) => {
+  const a = document.createElement("a");
+  a.className = "card";
+  a.href = "#card-" + (i + 1);
+  a.innerHTML = `<img src="card${i + 1}.png" alt="${t}" style="position:static;transform:none;display:block"><span class="shine"></span>`;
+  $("cards").append(a);
+});
+function show() {
+  const n = Number(location.hash.replace("#card-", ""));
+  const t = titles[n - 1];
+  $("all").hidden = !!t;
+  $("one").hidden = !t;
+  if (t) {
+    $("pic").src = $("get").href = `card${n}.png`;
+    $("pic").alt = $("name").textContent = t;
+    $("get").download = `card${n}.png`;
+  }
+  $("flip").classList.remove("turn");
+  if (t) { setTimeout(() => $("flip").classList.add("turn"), 250); }
+  scrollTo(0, 0);
+}
+$("flip").parentElement.onclick = () => $("flip").classList.toggle("turn");
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
