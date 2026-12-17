@@ -50,19 +50,19 @@ h2{font-size:1.8rem;margin:0 0 20px}
 <h1>★ My Little Cards ★</h1>
 <main id="all"><p>Tap a card to open it<br><small>by Narazzyy</small></p><div id="cards"></div></main><main id="one" hidden>
 <p><a class="btn" href="#">← All cards</a></p>
-<div class="card"><span class="in" id="flip"><img src="back.png" alt="Card back"><img class="front" id="pic" alt=""></span><span class="shine"></span></div>
+<div class="card"><span class="in" id="flip"><img src="back.PNG" alt="Card back"><img class="front" id="pic" alt=""></span><span class="shine"></span></div>
 <h2 id="name"></h2>
 <a class="btn" id="get" download>Download</a>
 </main>
 <script>
-// Change each title here. Image files are card1.png to card8.png, in the same order
+// Change each title here. Image files are card1.PNG to card8.PNG, in the same order
 const titles = ["Vivs","Memish","Ana Pau","Ernnn","Grace Chan","Danss","Raik","Andrish"];
 const $ = id => document.getElementById(id);
 titles.forEach((t, i) => {
   const a = document.createElement("a");
   a.className = "card";
   a.href = "#card-" + (i + 1);
-  a.innerHTML = `<img src="card${i + 1}.png" alt="${t}" style="position:static;transform:none;display:block"><span class="shine"></span>`;
+  a.innerHTML = `<img src="card${i + 1}.PNG" alt="${t}" style="position:static;transform:none;display:block"><span class="shine"></span>`;
   $("cards").append(a);
 });
 function show() {
@@ -71,9 +71,9 @@ function show() {
   $("all").hidden = !!t;
   $("one").hidden = !t;
   if (t) {
-    $("pic").src = $("get").href = `card${n}.png`;
+    $("pic").src = $("get").href = `card${n}.PNG`;
     $("pic").alt = $("name").textContent = t;
-    $("get").download = `card${n}.png`;
+    $("get").download = `card${n}.PNG`;
   }
   $("flip").classList.remove("turn");
   if (t) { setTimeout(() => $("flip").classList.add("turn"), 250); }
